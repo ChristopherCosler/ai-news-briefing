@@ -12,6 +12,11 @@ GEMINI_MODEL = 'gemini-1.5-pro'
 # API configuration
 API_KEY_ENV_VAR = "GEMINI_API_KEY"
 
+# Proxy for Gemini API
+# If enabled, all Gemini API requests will be routed through this proxy
+USE_GEMINI_API_PROXY = False
+GEMINI_API_PROXY_URL = "" # e.g. "http://user:pass@host:port"
+
 # Content limits
 NEWSLETTER_EXTRACT_MAX_CHARS = 5000
 ARTICLE_EXTRACT_MAX_CHARS = 3000

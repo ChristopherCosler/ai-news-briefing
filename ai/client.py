@@ -3,7 +3,7 @@
 import os
 import google.generativeai as genai
 from dotenv import load_dotenv
-from config import GEMINI_MODEL, API_KEY_ENV_VAR
+from config import GEMINI_MODEL, API_KEY_ENV_VAR, USE_GEMINI_API_PROXY, GEMINI_API_PROXY_URL
 
 class ApiKeyError(Exception):
     """Exception raised when API key is missing."""
@@ -47,7 +47,21 @@ class AIClient:
                 print(error_msg)
                 exit()
         
-        genai.configure(api_key=api_key)
+        http_options = {}
+        if USE_GEMINI_API_PROXY:
+            if not GEMINI_API_PROXY_URL:
+                raise ValueError("Proxy is enabled but no proxy URL is set in config.py")
+
+            print(f"Using proxy for Gemini API: {GEMINI_API_PROXY_URL}")
+            http_options = {
+                'proxy': GEMINI_API_PROXY_URL
+            }
+
+        genai.configure(
+            api_key=api_key,
+            transport='rest',
+            client_options=http_options
+        )
         self.model = genai.GenerativeModel(GEMINI_MODEL)
         self.configured = True
         
